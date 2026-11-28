@@ -1,5 +1,10 @@
+# 이 파일은 nginx 웹 서버 설정 템플릿입니다.
+# 컨테이너가 시작될 때 NGINX_PORT 자리가 환경 변수 값(예: 8080)으로 바뀝니다.
 server {
+    # 이 포트 번호로 들어오는 접속을 받습니다.
     listen ${NGINX_PORT};
+    # 웹 페이지 파일을 찾을 폴더입니다.
     root /usr/share/nginx/html;
+    # 주소에 파일 이름이 없으면 index.html을 기본으로 보여 줍니다.
     index index.html;
 }
